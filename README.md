@@ -12,6 +12,7 @@ This tool takes a set of portfolio holdings (ticker, shares, cost basis) and cal
 
 - **Live market data** — historical prices pulled directly from Yahoo Finance via `yfinance`
 - **Portfolio-level returns** — weighted by actual position value, not just share count
+- **Sector allocation breakdown** — portfolio weight by GICS sector, revealing concentration risk beyond stock-level correlation
 - **Risk metrics:**
   - Annualised return & volatility
   - Sharpe ratio
@@ -23,7 +24,12 @@ This tool takes a set of portfolio holdings (ticker, shares, cost basis) and cal
 
 ## Sample Insight
 
-Analysing a 5-stock portfolio weighted toward AI/tech names (NVDA, MSFT, GOOGL, AAPL) alongside JPM, the correlation matrix shows JPM has meaningfully lower correlation with every other holding (0.20–0.29) than the tech names have with each other (up to 0.46) — meaningful diversification, despite the portfolio looking concentrated in tech at first glance.
+Analysing a 5-stock portfolio weighted toward AI/tech names (NVDA, MSFT, GOOGL, AAPL) alongside JPM reveals two layers of diversification that tell different stories:
+
+- **Stock-level correlation** is moderate across the board (no pair above 0.46), suggesting reasonable diversification
+- **Sector-level allocation** tells a different story: the portfolio is 47.2% concentrated in Technology alone, with Financial Services (33.6%) carried entirely by a single holding (JPM) and Communication Services (19.2%) by another (GOOGL)
+
+This highlights a common risk-management blind spot: pairwise stock correlation and sector concentration are separate risk dimensions — a portfolio can look diversified by one measure while carrying significant concentration risk by the other.
 
 ## Tech Stack
 

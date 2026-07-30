@@ -1,5 +1,8 @@
 import streamlit as st
-from utils import load_portfolio, fetch_price_history, calculate_daily_returns, calculate_portfolio_returns
+from utils import (
+    load_portfolio, fetch_price_history, calculate_daily_returns,
+    calculate_portfolio_returns, get_sectors, sector_allocation
+)
 from analytics.risk import (
     annualised_return, annualised_volatility, sharpe_ratio,
     max_drawdown, calculate_beta, correlation_matrix, value_at_risk
@@ -36,6 +39,13 @@ st.dataframe(portfolio)
 
 st.header("Portfolio Weights")
 st.bar_chart(weights)
+
+st.header("Sector Allocation")
+with st.spinner("Fetching sector data..."):
+    sectors = get_sectors(tickers)
+    sector_weights = sector_allocation(portfolio, prices, sectors)
+st.bar_chart(sector_weights)
+st.dataframe(sector_weights.rename("Weight").apply(lambda x: f"{x:.1%}"))
 
 st.header("Correlation Matrix")
 st.dataframe(correlation_matrix(daily_returns))

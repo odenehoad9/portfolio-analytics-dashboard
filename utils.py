@@ -26,3 +26,26 @@ def calculate_portfolio_returns(daily_returns, prices, portfolio):
     
     portfolio_returns = (daily_returns * weights).sum(axis=1)
     return portfolio_returns, weights
+
+def get_sectors(tickers):
+    """Fetch sector classification for each ticker."""
+    sectors = {}
+    for ticker in tickers:
+        info = yf.Ticker(ticker).info
+        sectors[ticker] = info.get("sector", "Unknown")
+    return sectors
+
+def sector_allocation(portfolio, prices, sectors):
+    """Calculate portfolio weight by sector."""
+    portfolio = portfolio.set_index("ticker")
+    latest_prices = prices.iloc[-1]
+    position_values = portfolio["shares"] * latest_prices
+    
+    sector_series = pd.Series(sectors)
+    combined = pd.DataFrame({
+        "value": position_values,
+        "sector": sector_series
+    })
+    
+    sector_weights = combined.groupby("sector")["value"].sum() / combined["value"].sum()
+    return sector_weights
