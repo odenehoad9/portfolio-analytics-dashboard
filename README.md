@@ -20,6 +20,8 @@ This tool takes a set of portfolio holdings (ticker, shares, cost basis) and cal
   - Beta (vs S&P 500)
   - Correlation matrix across holdings
   - Value at Risk (VaR, 95% confidence, historical method)
+  - Rolling volatility (30-day, annualised) — visualises how risk changes over time
+  - **Sector allocation breakdown** — portfolio weight by GICS sector, revealing concentration risk beyond stock-level correlation
 - **Interactive dashboard** built with Streamlit
 
 ## Sample Insight
