@@ -4,8 +4,8 @@ from utils import (
     calculate_portfolio_returns, get_sectors, sector_allocation
 )
 from analytics.risk import (
-    annualised_return, annualised_volatility, sharpe_ratio,
-    max_drawdown, calculate_beta, correlation_matrix, value_at_risk
+    annualised_return, annualised_volatility, sharpe_ratio, max_drawdown,
+    calculate_beta, correlation_matrix, value_at_risk, rolling_volatility
 )
 
 st.set_page_config(page_title="Portfolio Analytics Dashboard", layout="wide")
@@ -53,3 +53,7 @@ st.dataframe(correlation_matrix(daily_returns))
 st.header("Portfolio Value Over Time")
 cumulative_returns = (1 + portfolio_returns).cumprod()
 st.line_chart(cumulative_returns)
+
+st.header("Rolling Volatility (30-Day, Annualised)")
+rolling_vol = rolling_volatility(portfolio_returns)
+st.line_chart(rolling_vol)

@@ -4,7 +4,7 @@ import yfinance as yf
 from utils import load_portfolio, fetch_price_history, calculate_daily_returns, calculate_portfolio_returns
 from analytics.risk import (
     annualised_return, annualised_volatility, sharpe_ratio, max_drawdown,
-    calculate_beta, correlation_matrix, value_at_risk
+    calculate_beta, correlation_matrix, value_at_risk, rolling_volatility
 )
 
 if __name__ == "__main__":
@@ -23,6 +23,10 @@ if __name__ == "__main__":
     print(daily_returns.tail())
 
     portfolio_returns, weights = calculate_portfolio_returns(daily_returns, prices, portfolio)
+
+    rolling_vol = rolling_volatility(portfolio_returns)
+    print("\nRolling Volatility (30-Day, Annualised) — last 5 rows:")
+    print(rolling_vol.tail())
 
     benchmark_prices = fetch_price_history(["^GSPC"], start="2023-01-01")  # S&P 500
     benchmark_returns = calculate_daily_returns(benchmark_prices)

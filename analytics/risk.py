@@ -40,3 +40,7 @@ def value_at_risk(portfolio_returns, confidence=0.95):
     """Historical VaR: the loss threshold not expected to be exceeded 
     with the given confidence level, over one day."""
     return np.percentile(portfolio_returns, (1 - confidence) * 100)
+
+def rolling_volatility(portfolio_returns, window=30, trading_days=252):
+    """Annualised volatility over a rolling window (e.g. trailing 30 trading days)."""
+    return portfolio_returns.rolling(window=window).std() * np.sqrt(trading_days)
